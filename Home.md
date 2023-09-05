@@ -6,5 +6,5 @@ This wiki will have all of my notes and labs for the class.
 [[Passive Recon (Activity 1.2)]]
 
 ## Notes
-[[Week 1]]
+[[Week 1]]  
 [[Week 2]]
