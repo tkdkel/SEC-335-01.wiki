@@ -76,3 +76,20 @@
   * Provides technical reports on other websites
 * Metagoofil
   * Kali utility that is designed for extracting metadata from public documents
+### DNS Reconnossaince
+* DNS (name to IP mapping) can provide a tester with systems to target in Phase 2 (scanning)
+  * Nslookup and Dig are useful command line tools
+* Dnsrecon (included in Kali) offers a streamlined approach to gathering data, however, pull down the latest version
+* MxToolbox
+  * Find email service provider, DNS information, WhoIs information, and more
+
+### Note on Tools
+* Trust
+  * We can be somewhat confident of tools listed in kali as well at their tool sources. These are curated by Offensive Security who enjoys a very good reputation
+  * We should be very suspicious of compiled binaries and code retrieved from the internet without a good deal of understanding of the tools and tool sources reputation
+  * A subset of the tools included with Kali are not the latest or have missing dependencies, we will see examples of this in class
+  * Kali is not likely a suitable tool for daily desktop computing, run it in a high powered VM.
+* Knowledge
+  * Arbitrary running of tools without some level of research into tool options and pitfalls and what is actually occurring on the backend is not a good approach and a recipe for a self inflicted wound
+  * Let's focus on manual techniques and the automation can come later (and perhaps even coded by you!)
+
