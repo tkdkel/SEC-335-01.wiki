@@ -4,6 +4,7 @@ This wiki will have all of my notes and labs for the class.
 
 ## Labs
 [[Port Scanning 1 (Lab 2.1)]]  
+[[Port Scanning 2 (Lab 2.2)]]  
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
