@@ -1,4 +1,5 @@
 # DNS Enumeration
+All of my code for this assignment can be found in my [Week3](https://github.com/tkdkel/SEC-335-01/tree/main/Week3) folder in this repository.
 ### Enumeration Using Bash
 DNS can be a treasure trove of information for penetration testers.  Hostnames, naming conventions, hierarchical namespaces and of course, IP resolution can focus your attack efforts.  A misconfigured DNS server can also provide a great deal of information. The first part of the activity requires us to use the original port scanning script (portscanner.sh).
 
@@ -32,3 +33,67 @@ After you're in root, go to your Week 3 directory with `cd ..` then `cd /home/ch
 2. Use `git status` to check your connection to GitHub
 3. To add and commit files use: `git add .` then `git commit -m "Week 3 DNS enumeration"`
 4. Push to GitHub using `git push`
+This should make your code show up on your GitHub page.
+
+### DNS Reverse Lookup
+You can ignore 10.0.5.2 (the firewall if it shows up in your scan) and settle in on the one other DNS server (10.0.5.22) that you've found. To reverse lookup, we can force nslookup to use a specific dns server to lookup a host.
+1. Use a reverse lookup on the DNS server: `nslookup 10.0.5.21 10.0.5.22`
+2. Write a script called dns-resolver.sh that takes a network prefix and a specific dns server in which to perform a lookup. My code can be found below and in my Week3 folder:
+```
+#!/bin/bash
+
+network_prefix=$1
+dns_server=$2
+
+# Ensure both arguments are provided
+if [ -z "$network_prefix" ] || [ -z "$dns_server" ]; then
+    echo "Usage: $0 [network_prefix] [dns_server]"
+    exit 1
+fi
+
+# Perform nslookup with a loop through .2 - .254
+for i in $(seq 2 254); do
+    host="$network_prefix.$i"
+    result=$(nslookup $host $dns_server 2>&1)
+    
+    # Ignore results that contain "can't find"
+    if ! echo "$result" | grep -q "can't find"; then
+        echo "$result"
+    fi
+done
+```
+3. Make it an executable: `sudo chmod +x dns-resolver.sh`
+4. Run the script on the network: `./dns-resolver.sh 10.0.5 10.0.5.22`
+
+### Using NMAP
+You can use NMAP to find your DNS servers. You can use the following options:
+* `-Pn` to skip host discovery
+* `sort -u > filename.txt` to send a grepable output to a text file
+* `-p53` to scan for a single tcp port (port 53)
+* `grep /"open"/` to only report open ports
+
+1. Use the options above to run nmap and send the output to dns-servers2.txt: `sudo nmap -Pn -oG - -p53 10.0.5.0/24 | grep "/open/" | awk '{print $2}' | sort -u > dns-servers2.txt`
+2. Use cat on the file to make sure it worked. Your output should look like the screenshot below.
+
+![image](https://github.com/tkdkel/SEC-335-01/assets/71239751/671bd498-dff1-42ef-ad5c-8516f671a130)
+
+### Reverse Lookup with NMAP
+Instead of using `nslookup`, nmap can also be used to perform a reverse lookup. You can use the -sL option to do this. 
+1. Perform a reverse lookup using nmap: `nmap -sL 10.0.5.0/24 --dns-servers 10.0.5.22 | grep 'Nmap scan report for' | awk '{if ($6) {print $6 " (" $5 ")"} }'`
+
+![image](https://github.com/tkdkel/SEC-335-01/assets/71239751/a419b1c0-1710-4f6d-a094-44c9f5080619)
+
+### Zone Transfer 
+Refer to [this](https://digi.ninja/projects/zonetransferme.php) site for this part of the activity. This security researcher has kindly set up a weak DNS server that allows zone transfer. Using this, you can see what a zone transfer looks like.
+1. Simulate a zone transfer: `dig @8.8.8.8 +short NS zonetransfer.me`
+> Note: Make sure you're in sudo **before** running the `dig` command.
+2. Attempt the zone transfer using the output from the previous command: 
+```
+dig axfr @nsztm2.digi.ninja zonetransfer.me > zt.txt
+dig axfr @nsztm1.digi.ninja zonetransfer.me >> zt.txt
+```
+3. Parse zt.txt: `cat zt.txt | grep -E "([0-9]{1,3}\.){3}[0-9]{1,3}" | awk '{print $1 "," $5}' | grep -v ";"`
+
+![image](https://github.com/tkdkel/SEC-335-01/assets/71239751/d96d7315-acb4-4508-bb86-29c77c812b5c)
+
+# Reflection
