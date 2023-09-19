@@ -8,7 +8,7 @@ This wiki will have all of my notes and labs for the class.
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
-[[Host Discovery (Activity 2.1)]]
+[[Host Discovery (Activity 2.1)]]  
 [[DNS Enumeration (Activity 3.1)]]
 
 ## Notes
