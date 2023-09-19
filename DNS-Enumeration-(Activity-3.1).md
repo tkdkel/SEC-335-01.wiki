@@ -6,7 +6,7 @@ DNS can be a treasure trove of information for penetration testers.  Hostnames, 
 > Note: Make sure you create a Week 3 folder
 
 1. Copy the code from portscanner.sh into a new file called portscanner2.sh
-2. Revise your code to repeat the scan against 10.0.5.0/24, targeting the TCP port associated with DNS. Pass a network prefix like (10.0.5) and a port (53) and scan from .1 through .254 on the network for DNS. My code can be found here, but is also pasted below:
+2. Revise your code to repeat the scan against 10.0.5.0/24, targeting the TCP port associated with DNS. Pass a network prefix like (10.0.5) and a port (53) and scan from .1 through .254 on the network for DNS. My code can be found in my Week3 folder, but is also pasted below:
 ```bash
 #! /bin/bash
 
@@ -97,3 +97,13 @@ dig axfr @nsztm1.digi.ninja zonetransfer.me >> zt.txt
 ![image](https://github.com/tkdkel/SEC-335-01/assets/71239751/d96d7315-acb4-4508-bb86-29c77c812b5c)
 
 # Reflection
+### Issues
+I struggled a lot with this activity for some reason. I had to have Mark sit down and walk me through a lot of the one-liners and scripts to get me to understand their format and what each option does. I kept making errors due to my poor reading comprehension, which kept messing up my code.
+* I forgot to make a Week3 folder at first, so I had to go back, make a folder, then move everything and push it to GitHub
+* I mixed up all of the different brackets ((), {}, []) multiple times throughout the activity. 
+* I had a lot of issues trying to run the `dig` commands without being in sudo first. Even if I added sudo to the beginning of the command, it wouldn't work. I had to be in `sudo su`
+* Powershell scripting made me want to cry :)
+
+### What I learned
+I learned:
+* How to make a bash script that scans ports
