@@ -107,3 +107,6 @@ I struggled a lot with this activity for some reason. I had to have Mark sit dow
 ### What I learned
 I learned:
 * How to make a bash script that scans ports
+* Various nmap options to help with parsing and scanning
+* How to make a script to perform DNS lookups
+* What zone transfer is and how to use it in a basic manner
