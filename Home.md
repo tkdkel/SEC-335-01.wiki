@@ -7,6 +7,8 @@ This wiki will have all of my notes and labs for the class.
 [[Port Scanning 2 (Lab 2.2)]]  
 [[Password Guessing (Lab 5.1)]]  
 [[Password Cracking (Lab 6.1)]]  
+[[Exploiting Pippin (Lab 7.1)]]  
+[[Weevely (Lab 8.1)]]  
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
