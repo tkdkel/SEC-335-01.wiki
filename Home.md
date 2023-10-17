@@ -9,6 +9,7 @@ This wiki will have all of my notes and labs for the class.
 [[Password Cracking (Lab 6.1)]]  
 [[Exploiting Pippin (Lab 7.1)]]  
 [[Weevely (Lab 8.1)]]  
+[[Reverse Shells (Lab 8.2)]]  
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
