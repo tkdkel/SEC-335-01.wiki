@@ -50,3 +50,13 @@ Now you can execute commands on your Windows machine via your Kali box. Now we c
 ![image](https://github.com/tkdkel/SEC-335-01/assets/71239751/d3ee14da-f5cd-4639-80a2-8e2e91a542ca)
 
 # Reflection
+### Issues
+* I forgot to start up Powershell in administrator mode when turning off Windows Defender
+* Reformatting the Python script took much longer than expected
+* I forgot to replace ATTACKERHOST and ATTACKERPORT when I ran the Powershell reverse script
+
+### What I Learned
+* How to use bash, Powershell, and Python shells 
+* How to set up a listening port and connect to it from another machine
+* How to shut off Windows Defender using Powershell
+* How to combine commands with a Python script
