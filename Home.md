@@ -10,6 +10,7 @@ This wiki will have all of my notes and labs for the class.
 [[Exploiting Pippin (Lab 7.1)]]  
 [[Weevely (Lab 8.1)]]  
 [[Reverse Shells (Lab 8.2)]]  
+[[Exploiting Gloin (Lab 9.2)]]  
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
