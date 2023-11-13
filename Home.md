@@ -12,6 +12,7 @@ This wiki will have all of my notes and labs for the class.
 [[Reverse Shells (Lab 8.2)]]  
 [[Exploiting Gloin (Lab 9.2)]]  
 [[Permission Vulnerabilities (Lab 10.1)]]  
+[[The Metasploit Framework (Lab 11.1)]]  
 
 ## Activities
 [[Passive Recon (Activity 1.2)]]  
